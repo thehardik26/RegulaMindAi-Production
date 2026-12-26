@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 185" width="1100" height="185" role="img" aria-label="Animated RegulaMind AI RAG pipeline">
+  <defs>
+    <linearGradient id="pbg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#070b1a" />
+      <stop offset="50%" stop-color="#0e1733" />
+      <stop offset="100%" stop-color="#070b1a" />
+    </linearGradient>
+    <linearGradient id="pipe" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#22c55e" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1100" height="185" rx="14" fill="url(#pbg)" stroke="#334155" stroke-opacity="0.6" />
+
+  <!-- Connecting line -->
+  <line x1="125" y1="92" x2="975" y2="92" stroke="url(#pipe)" stroke-width="3" stroke-opacity="0.35" stroke-dasharray="8 6">
+    <animate attributeName="stroke-dashoffset" values="28;0" dur="1.4s" repeatCount="indefinite" />
+  </line>
+
+  <!-- Animated data packets -->
+  <circle cy="92" r="5" fill="#38bdf8">
+    <animate attributeName="cx" values="125;975" dur="4.2s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0;1;1;1;0" dur="4.2s" repeatCount="indefinite" />
+  </circle>
+  <circle cy="92" r="5" fill="#a5b4fc">
+    <animate attributeName="cx" values="125;975" dur="4.2s" begin="1.4s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0;1;1;1;0" dur="4.2s" begin="1.4s" repeatCount="indefinite" />
+  </circle>
+  <circle cy="92" r="5" fill="#22c55e">
+    <animate attributeName="cx" values="125;975" dur="4.2s" begin="2.8s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0;1;1;1;0" dur="4.2s" begin="2.8s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Stage 1 -->
+  <g transform="translate(30, 38)">
+    <rect width="176" height="108" rx="12" fill="#0f1d3a" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="1.5" />
+    <text x="88" y="34" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#38bdf8" text-anchor="middle" letter-spacing="1">01 · INGEST</text>
+    <text x="88" y="60" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#f1f5f9" text-anchor="middle">Upload PDF / DOCX</text>
+    <text x="88" y="82" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#94a3b8" text-anchor="middle">Magic-byte &amp; SHA-256</text>
+    <text x="88" y="96" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#94a3b8" text-anchor="middle">dedupe (20 MB max)</text>
+  </g>
+
+  <!-- Stage 2 -->
+  <g transform="translate(246, 38)">
+    <rect width="176" height="108" rx="12" fill="#0f1d3a" stroke="#60a5fa" stroke-opacity="0.6" stroke-width="1.5" />
+    <text x="88" y="34" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#60a5fa" text-anchor="middle" letter-spacing="1">02 · PARSE</text>
+    <text x="88" y="60" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#f1f5f9" text-anchor="middle">Extract &amp; Chunk</text>
+    <text x="88" y="82" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#94a3b8" text-anchor="middle">PyMuPDF &amp; python-docx</text>
+    <text x="88" y="96" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#94a3b8" text-anchor="middle">1000-char overlap chunks</text>
+  </g>
+
+  <!-- Stage 3 -->
+  <g transform="translate(462, 38)">
+    <rect width="176" height="108" rx="12" fill="#0f1d3a" stroke="#818cf8" stroke-opacity="0.6" stroke-width="1.5" />
+    <text x="88" y="34" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#818cf8" text-anchor="middle" letter-spacing="1">03 · EMBED</text>
+    <text x="88" y="60" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#f1f5f9" text-anchor="middle">Vector Encoding</text>
+    <text x="88" y="82" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#94a3b8" text-anchor="middle">all-MiniLM-L6-v2</text>
+    <text x="88" y="96" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#94a3b8" text-anchor="middle">384-dim normalized</text>
+  </g>
+
+  <!-- Stage 4 -->
+  <g transform="translate(678, 38)">
+    <rect width="176" height="108" rx="12" fill="#0f1d3a" stroke="#a78bfa" stroke-opacity="0.6" stroke-width="1.5" />
+    <text x="88" y="34" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#a78bfa" text-anchor="middle" letter-spacing="1">04 · STORE</text>
+    <text x="88" y="60" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#f1f5f9" text-anchor="middle">Qdrant + Postgres</text>
+    <text x="88" y="82" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#94a3b8" text-anchor="middle">Semantic vector search</text>
+    <text x="88" y="96" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#94a3b8" text-anchor="middle">&amp; relational audit trail</text>
+  </g>
+
+  <!-- Stage 5 -->
+  <g transform="translate(894, 38)">
+    <rect width="176" height="108" rx="12" fill="#0f1d3a" stroke="#22c55e" stroke-opacity="0.65" stroke-width="1.5" />
+    <text x="88" y="34" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#4ade80" text-anchor="middle" letter-spacing="1">05 · ANALYZE</text>
+    <text x="88" y="60" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#f1f5f9" text-anchor="middle">Gemini 2.5 Flash</text>
+    <text x="88" y="82" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#94a3b8" text-anchor="middle">Cited RAG, Diffs &amp;</text>
+    <text x="88" y="96" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#94a3b8" text-anchor="middle">Compliance Gap Review</text>
+  </g>
+</svg>
