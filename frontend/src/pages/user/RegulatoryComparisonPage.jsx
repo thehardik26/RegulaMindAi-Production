@@ -70,7 +70,7 @@ export default function RegulatoryComparisonPage() {
       <Paper sx={{ p: 3, mb: 3 }}>
         {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
         <Grid container spacing={2} alignItems="center">
-          <Grid item xs={12} md={4.5}>
+          <Grid size={{ xs: 12, md: 4.5 }}>
             <TextField
               select
               fullWidth
@@ -84,7 +84,7 @@ export default function RegulatoryComparisonPage() {
               ))}
             </TextField>
           </Grid>
-          <Grid item xs={12} md={4.5}>
+          <Grid size={{ xs: 12, md: 4.5 }}>
             <TextField
               select
               fullWidth
@@ -98,7 +98,7 @@ export default function RegulatoryComparisonPage() {
               ))}
             </TextField>
           </Grid>
-          <Grid item xs={12} md={3}>
+          <Grid size={{ xs: 12, md: 3 }}>
             <Button
               fullWidth
               variant="contained"
@@ -137,7 +137,7 @@ export default function RegulatoryComparisonPage() {
                     sx={{ mb: 1.5 }}
                   />
                   <Grid container spacing={2}>
-                    <Grid item xs={12} md={6}>
+                    <Grid size={{ xs: 12, md: 6 }}>
                       <Typography variant="caption" color="text.secondary" fontWeight={600}>
                         PREVIOUS ({result.previous_version.version})
                       </Typography>
@@ -145,7 +145,7 @@ export default function RegulatoryComparisonPage() {
                         {c.previous_text || '—'}
                       </Typography>
                     </Grid>
-                    <Grid item xs={12} md={6}>
+                    <Grid size={{ xs: 12, md: 6 }}>
                       <Typography variant="caption" color="text.secondary" fontWeight={600}>
                         UPDATED ({result.updated_version.version})
                       </Typography>

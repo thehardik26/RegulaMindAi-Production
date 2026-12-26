@@ -54,7 +54,7 @@ def run_rag_qa(question: str, regulator: str | None = None, top_k: int = 5) -> d
 
     client = genai.Client(api_key=settings.GEMINI_API_KEY)
     response = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model=settings.GEMINI_MODEL,
         contents=prompt,
     )
 

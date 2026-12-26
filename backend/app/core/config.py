@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     QDRANT_URL: str = "http://localhost:6333"
     QDRANT_COLLECTION: str = "regulamind_docs"
     GEMINI_API_KEY: str = ""
+    GEMINI_MODEL: str = "gemini-3.5-flash-lite"
 
     BACKEND_CORS_ORIGINS: list[str] = ["http://localhost:5173"]
 
