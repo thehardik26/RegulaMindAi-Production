@@ -150,8 +150,8 @@
       <rect x="334" y="0" width="84" height="28" rx="6" fill="#111d3a" stroke="#818cf8" stroke-opacity="0.4" />
       <text x="376" y="18" fill="#a5b4fc" text-anchor="middle">Qdrant</text>
 
-      <rect x="430" y="0" width="118" height="28" rx="6" fill="#111d3a" stroke="#38bdf8" stroke-opacity="0.4" />
-      <text x="489" y="18" fill="#7dd3fc" text-anchor="middle">Gemini 2.5 Flash</text>
+      <rect x="430" y="0" width="150" height="28" rx="6" fill="#111d3a" stroke="#38bdf8" stroke-opacity="0.4" />
+      <text x="505" y="18" fill="#7dd3fc" text-anchor="middle">Gemini 3.5 Flash-Lite</text>
     </g>
 
     <!-- Border stroke -->

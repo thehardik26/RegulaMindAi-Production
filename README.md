@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19" />
   <img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL 16" />
   <img src="https://img.shields.io/badge/Qdrant-Vector%20DB-DC244C" alt="Qdrant" />
-  <img src="https://img.shields.io/badge/Gemini-2.5%20Flash-4285F4?logo=google&logoColor=white" alt="Gemini 2.5 Flash" />
+  <img src="https://img.shields.io/badge/Gemini-3.5%20Flash--Lite-4285F4?logo=google&logoColor=white" alt="Gemini 3.5 Flash-Lite" />
   <img src="https://img.shields.io/badge/Auth-PyJWT%20%2B%20bcrypt-0f172a" alt="PyJWT and bcrypt" />
 
   <br /><br />
@@ -53,11 +53,11 @@
 | :--- | :--- |
 | **Document Library** | Upload and index `PDF` / `DOCX` files with SHA-256 deduplication, magic-byte checks, 20 MB cap, regulator tags (`RBI`, `FATF`, `Internal`, `Other`), and processing status tracking. |
 | **AI Compliance Chat (RAG)** | Semantic retrieval from Qdrant (`all-MiniLM-L6-v2`, 384-dim cosine similarity) with regulator filtering, evidence-score gating (`0.25`), inline `[Source N]` citations, and explicit insufficient-evidence refusal. |
-| **Regulatory Comparison** | Line-level diff engine (`difflib.SequenceMatcher`) between two document versions paired with Gemini 2.5 Flash change summaries that separate text edits from potential business impact. |
+| **Regulatory Comparison** | Line-level diff engine (`difflib.SequenceMatcher`) between two document versions paired with Gemini 3.5 Flash-Lite change summaries that separate text edits from potential business impact. |
 | **Compliance Gap Analysis** | Compares external regulations against internal policies/SOPs, generating structured potential gaps with analyst review states (`potential`, `confirmed`, `amended`, `rejected`). |
 | **Action Tracker & Audit Logs** | Turns confirmed gaps into remediation tasks (`open`, `in_progress`, `resolved`) with due dates and records every mutation in the `audit_logs` table (RBAC-protected for `admin` / `analyst`). |
 | **Executive Dashboard** | Live metrics and Recharts visualizations covering document inventory, indexed versions, regulatory changes, and gap status breakdowns. |
-| **Modern Workspace UI** | React 19 + MUI 9 interface with persistent Light/Dark mode, protected routing, Redux Toolkit auth state, initials avatar header, and responsive sidebar navigation. |
+| **Modern Workspace UI** | React 19 + MUI 9 interface with custom shield logo, dynamic per-page titles/descriptions, persistent Light/Dark mode, protected routing, Redux Toolkit auth state, initials avatar header, and responsive sidebar navigation. |
 
 ---
 
@@ -71,7 +71,7 @@ flowchart LR
     ING --> EMB["SentenceTransformers\n(all-MiniLM-L6-v2)"]
     EMB --> Q["Qdrant Vector DB\n(:6333)"]
     API --> PG["PostgreSQL 16\n(SQLAlchemy + Alembic)"]
-    API --> GEM["Google Gemini\n(gemini-2.5-flash)"]
+    API --> GEM["Google Gemini\n(gemini-3.5-flash-lite)"]
     Q -.->|Top-K Passages| GEM
     GEM -.->|Cited Answers & Gaps| API
 ```
@@ -105,7 +105,7 @@ docker compose ps
 ```bash
 cd ../backend
 cp .env.example .env
-# Edit .env and set SECRET_KEY and GEMINI_API_KEY
+# Edit .env and set SECRET_KEY, GEMINI_API_KEY (and optional GEMINI_MODEL)
 
 python -m venv venv
 # Git Bash (Windows): source venv/Scripts/activate
@@ -179,7 +179,7 @@ Every push and pull request to `main` runs [.github/workflows/ci.yml](.github/wo
 | **Backend Tests** | `cd backend && pytest -v` | Isolated in-memory SQLite + FastAPI `TestClient` |
 | **Backend Lint** | `cd backend && ruff check app tests` | Ruff rules (`E`, `F`, `B`, `I`) |
 | **Backend Security** | `cd backend && bandit -r app -ll` | Static security analysis |
-| **Python Audit** | `cd backend && pip-audit -r requirements.txt` | Dependency vulnerability scan |
+| **Python Audit** | `cd backend && pip-audit -r requirements.txt` | Advisory dependency vulnerability scan |
 | **Frontend Lint** | `cd frontend && npm run lint` | ESLint 10 + React Hooks rules |
 | **Frontend Tests** | `cd frontend && npm test` | Vitest unit tests |
 | **Frontend Build** | `cd frontend && npm run build` | Vite 8 production bundle |
