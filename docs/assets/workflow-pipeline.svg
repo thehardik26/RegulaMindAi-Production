@@ -1,80 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 185" width="1100" height="185" role="img" aria-label="Animated RegulaMind AI RAG pipeline">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 156" width="1100" height="156" role="img" aria-label="RegulaMind AI document ingestion and RAG pipeline">
   <defs>
-    <linearGradient id="pbg" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#070b1a" />
-      <stop offset="50%" stop-color="#0e1733" />
-      <stop offset="100%" stop-color="#070b1a" />
-    </linearGradient>
-    <linearGradient id="pipe" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8" />
-      <stop offset="50%" stop-color="#818cf8" />
-      <stop offset="100%" stop-color="#22c55e" />
-    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#484f58" />
+    </marker>
   </defs>
 
-  <rect width="1100" height="185" rx="14" fill="url(#pbg)" stroke="#334155" stroke-opacity="0.6" />
+  <rect width="1100" height="156" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1" />
 
-  <!-- Connecting line -->
-  <line x1="125" y1="92" x2="975" y2="92" stroke="url(#pipe)" stroke-width="3" stroke-opacity="0.35" stroke-dasharray="8 6">
-    <animate attributeName="stroke-dashoffset" values="28;0" dur="1.4s" repeatCount="indefinite" />
-  </line>
+  <!-- Subtle connector arrows -->
+  <line x1="202" y1="78" x2="236" y2="78" stroke="#484f58" stroke-width="1.3" marker-end="url(#arrow)" />
+  <line x1="418" y1="78" x2="452" y2="78" stroke="#484f58" stroke-width="1.3" marker-end="url(#arrow)" />
+  <line x1="634" y1="78" x2="668" y2="78" stroke="#484f58" stroke-width="1.3" marker-end="url(#arrow)" />
+  <line x1="850" y1="78" x2="884" y2="78" stroke="#484f58" stroke-width="1.3" marker-end="url(#arrow)" />
 
-  <!-- Animated data packets -->
-  <circle cy="92" r="5" fill="#38bdf8">
-    <animate attributeName="cx" values="125;975" dur="4.2s" repeatCount="indefinite" />
-    <animate attributeName="opacity" values="0;1;1;1;0" dur="4.2s" repeatCount="indefinite" />
-  </circle>
-  <circle cy="92" r="5" fill="#a5b4fc">
-    <animate attributeName="cx" values="125;975" dur="4.2s" begin="1.4s" repeatCount="indefinite" />
-    <animate attributeName="opacity" values="0;1;1;1;0" dur="4.2s" begin="1.4s" repeatCount="indefinite" />
-  </circle>
-  <circle cy="92" r="5" fill="#22c55e">
-    <animate attributeName="cx" values="125;975" dur="4.2s" begin="2.8s" repeatCount="indefinite" />
-    <animate attributeName="opacity" values="0;1;1;1;0" dur="4.2s" begin="2.8s" repeatCount="indefinite" />
-  </circle>
+  <!-- Single understated progress pulse along the baseline -->
+  <line x1="24" y1="138" x2="1076" y2="138" stroke="#21262d" stroke-width="1.5" />
+  <rect y="137" width="90" height="2.5" rx="1.2" fill="#2f81f7" opacity="0.8">
+    <animate attributeName="x" values="24;986" dur="5.5s" repeatCount="indefinite" />
+  </rect>
 
-  <!-- Stage 1 -->
-  <g transform="translate(30, 38)">
-    <rect width="176" height="108" rx="12" fill="#0f1d3a" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="1.5" />
-    <text x="88" y="34" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#38bdf8" text-anchor="middle" letter-spacing="1">01 · INGEST</text>
-    <text x="88" y="60" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#f1f5f9" text-anchor="middle">Upload PDF / DOCX</text>
-    <text x="88" y="82" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#94a3b8" text-anchor="middle">Magic-byte &amp; SHA-256</text>
-    <text x="88" y="96" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#94a3b8" text-anchor="middle">dedupe (20 MB max)</text>
+  <!-- Step 01 -->
+  <g transform="translate(24, 28)">
+    <rect width="176" height="96" rx="7" fill="#161b22" stroke="#30363d" stroke-width="1" />
+    <text x="16" y="26" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#2f81f7" letter-spacing="0.8">01  INGEST</text>
+    <text x="16" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#e6edf3">Upload PDF / DOCX</text>
+    <text x="16" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif" font-size="11" fill="#8b949e">Magic-byte &amp; SHA-256</text>
+    <text x="16" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif" font-size="11" fill="#8b949e">dedupe (20 MB max)</text>
   </g>
 
-  <!-- Stage 2 -->
-  <g transform="translate(246, 38)">
-    <rect width="176" height="108" rx="12" fill="#0f1d3a" stroke="#60a5fa" stroke-opacity="0.6" stroke-width="1.5" />
-    <text x="88" y="34" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#60a5fa" text-anchor="middle" letter-spacing="1">02 · PARSE</text>
-    <text x="88" y="60" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#f1f5f9" text-anchor="middle">Extract &amp; Chunk</text>
-    <text x="88" y="82" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#94a3b8" text-anchor="middle">PyMuPDF &amp; python-docx</text>
-    <text x="88" y="96" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#94a3b8" text-anchor="middle">1000-char overlap chunks</text>
+  <!-- Step 02 -->
+  <g transform="translate(240, 28)">
+    <rect width="176" height="96" rx="7" fill="#161b22" stroke="#30363d" stroke-width="1" />
+    <text x="16" y="26" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#2f81f7" letter-spacing="0.8">02  PARSE</text>
+    <text x="16" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#e6edf3">Extract &amp; Chunk</text>
+    <text x="16" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif" font-size="11" fill="#8b949e">PyMuPDF &amp; python-docx</text>
+    <text x="16" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif" font-size="11" fill="#8b949e">1000-char overlap chunks</text>
   </g>
 
-  <!-- Stage 3 -->
-  <g transform="translate(462, 38)">
-    <rect width="176" height="108" rx="12" fill="#0f1d3a" stroke="#818cf8" stroke-opacity="0.6" stroke-width="1.5" />
-    <text x="88" y="34" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#818cf8" text-anchor="middle" letter-spacing="1">03 · EMBED</text>
-    <text x="88" y="60" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#f1f5f9" text-anchor="middle">Vector Encoding</text>
-    <text x="88" y="82" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#94a3b8" text-anchor="middle">all-MiniLM-L6-v2</text>
-    <text x="88" y="96" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#94a3b8" text-anchor="middle">384-dim normalized</text>
+  <!-- Step 03 -->
+  <g transform="translate(456, 28)">
+    <rect width="176" height="96" rx="7" fill="#161b22" stroke="#30363d" stroke-width="1" />
+    <text x="16" y="26" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#2f81f7" letter-spacing="0.8">03  EMBED</text>
+    <text x="16" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#e6edf3">Vector Encoding</text>
+    <text x="16" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif" font-size="11" fill="#8b949e">all-MiniLM-L6-v2</text>
+    <text x="16" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif" font-size="11" fill="#8b949e">384-dim normalized</text>
   </g>
 
-  <!-- Stage 4 -->
-  <g transform="translate(678, 38)">
-    <rect width="176" height="108" rx="12" fill="#0f1d3a" stroke="#a78bfa" stroke-opacity="0.6" stroke-width="1.5" />
-    <text x="88" y="34" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#a78bfa" text-anchor="middle" letter-spacing="1">04 · STORE</text>
-    <text x="88" y="60" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#f1f5f9" text-anchor="middle">Qdrant + Postgres</text>
-    <text x="88" y="82" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#94a3b8" text-anchor="middle">Semantic vector search</text>
-    <text x="88" y="96" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#94a3b8" text-anchor="middle">&amp; relational audit trail</text>
+  <!-- Step 04 -->
+  <g transform="translate(672, 28)">
+    <rect width="176" height="96" rx="7" fill="#161b22" stroke="#30363d" stroke-width="1" />
+    <text x="16" y="26" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#2f81f7" letter-spacing="0.8">04  STORE</text>
+    <text x="16" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#e6edf3">Qdrant + Postgres</text>
+    <text x="16" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif" font-size="11" fill="#8b949e">Semantic vector index</text>
+    <text x="16" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif" font-size="11" fill="#8b949e">&amp; relational audit log</text>
   </g>
 
-  <!-- Stage 5 -->
-  <g transform="translate(894, 38)">
-    <rect width="176" height="108" rx="12" fill="#0f1d3a" stroke="#22c55e" stroke-opacity="0.65" stroke-width="1.5" />
-    <text x="88" y="34" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#4ade80" text-anchor="middle" letter-spacing="1">05 · ANALYZE</text>
-    <text x="88" y="60" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9" text-anchor="middle">Gemini 3.5 Flash-Lite</text>
-    <text x="88" y="82" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#94a3b8" text-anchor="middle">Cited RAG, Diffs &amp;</text>
-    <text x="88" y="96" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" fill="#94a3b8" text-anchor="middle">Compliance Gap Review</text>
+  <!-- Step 05 -->
+  <g transform="translate(888, 28)">
+    <rect width="188" height="96" rx="7" fill="#161b22" stroke="#2f81f7" stroke-opacity="0.7" stroke-width="1" />
+    <text x="16" y="26" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#3fb950" letter-spacing="0.8">05  ANALYZE</text>
+    <text x="16" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#e6edf3">Gemini 3.5 Flash-Lite</text>
+    <text x="16" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif" font-size="11" fill="#8b949e">Cited RAG, version diffs</text>
+    <text x="16" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Arial, sans-serif" font-size="11" fill="#8b949e">&amp; compliance gap review</text>
   </g>
 </svg>

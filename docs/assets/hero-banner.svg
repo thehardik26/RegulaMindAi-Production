@@ -1,160 +1,85 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="RegulaMind AI animated banner">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="RegulaMind AI">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070b1a" />
-      <stop offset="50%" stop-color="#0e1733" />
-      <stop offset="100%" stop-color="#0b1f3a" />
-    </linearGradient>
-
-    <radialGradient id="glow1" cx="22%" cy="35%" r="45%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28">
-        <animate attributeName="stop-opacity" values="0.18;0.34;0.18" dur="6s" repeatCount="indefinite" />
-      </stop>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
-    </radialGradient>
-
-    <radialGradient id="glow2" cx="80%" cy="65%" r="48%">
-      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.30">
-        <animate attributeName="stop-opacity" values="0.20;0.36;0.20" dur="7s" repeatCount="indefinite" />
-      </stop>
-      <stop offset="100%" stop-color="#6366f1" stop-opacity="0" />
-    </radialGradient>
-
-    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#e0f2fe" />
-      <stop offset="45%" stop-color="#38bdf8" />
-      <stop offset="100%" stop-color="#818cf8" />
-    </linearGradient>
-
-    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
-      <stop offset="50%" stop-color="#38bdf8" stop-opacity="1" />
-      <stop offset="100%" stop-color="#818cf8" stop-opacity="0" />
-    </linearGradient>
-
-    <linearGradient id="scanBeam" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
-      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
-    </linearGradient>
-
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#334155" stroke-opacity="0.25" stroke-width="0.8" />
-    </pattern>
-
-    <clipPath id="cardClip">
-      <rect width="1200" height="320" rx="18" />
+    <clipPath id="clip">
+      <rect width="1200" height="260" rx="10" />
     </clipPath>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#30363d" />
+    </pattern>
   </defs>
 
-  <g clip-path="url(#cardClip)">
-    <rect width="1200" height="320" fill="url(#bg)" />
-    <rect width="1200" height="320" fill="url(#grid)" />
-    <rect width="1200" height="320" fill="url(#glow1)" />
-    <rect width="1200" height="320" fill="url(#glow2)" />
+  <g clip-path="url(#clip)">
+    <rect width="1200" height="260" fill="#0d1117" />
+    <rect width="1200" height="260" fill="url(#dots)" opacity="0.55" />
 
-    <!-- Animated horizontal scanning beam -->
-    <rect x="0" y="-40" width="1200" height="44" fill="url(#scanBeam)">
-      <animate attributeName="y" values="-50;330" dur="5.5s" repeatCount="indefinite" />
-    </rect>
+    <!-- Subtle top accent rule -->
+    <rect x="0" y="0" width="1200" height="2.5" fill="#2f81f7" opacity="0.85" />
 
-    <!-- Subtle constellation network on the right -->
-    <g stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1">
-      <line x1="890" y1="70" x2="980" y2="120" />
-      <line x1="980" y1="120" x2="1090" y2="85" />
-      <line x1="980" y1="120" x2="1030" y2="210" />
-      <line x1="1090" y1="85" x2="1125" y2="180" />
-      <line x1="1030" y1="210" x2="1125" y2="180" />
-      <line x1="890" y1="70" x2="865" y2="175" />
-      <line x1="865" y1="175" x2="1030" y2="210" />
-      <line x1="865" y1="175" x2="935" y2="260" />
-      <line x1="1030" y1="210" x2="935" y2="260" />
+    <!-- Minimal geometric shield mark -->
+    <g transform="translate(64, 58)">
+      <rect width="46" height="46" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
+      <path d="M23 10 L35 14.8 L35 24 C35 31.2 29.8 36.2 23 38.5 C16.2 36.2 11 31.2 11 24 L11 14.8 Z"
+            fill="none" stroke="#e6edf3" stroke-width="1.6" stroke-linejoin="round" />
+      <polyline points="15.5,24.5 19.5,24.5 21.5,19 24.2,29.5 26.5,24.5 30.5,24.5"
+                fill="none" stroke="#2f81f7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
     </g>
 
-    <!-- Traveling signal packets along constellation -->
-    <circle r="3" fill="#38bdf8">
-      <animateMotion dur="3.6s" repeatCount="indefinite" path="M890,70 L980,120 L1090,85 L1125,180" />
-    </circle>
-    <circle r="3" fill="#a5b4fc">
-      <animateMotion dur="4.2s" repeatCount="indefinite" path="M865,175 L1030,210 L935,260 L865,175" />
-    </circle>
+    <!-- Quiet monospace label -->
+    <text x="124" y="86" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8b949e" letter-spacing="1.4">
+      REGULATORY COMPLIANCE WORKSPACE
+    </text>
 
-    <!-- Constellation nodes -->
-    <g>
-      <circle cx="890" cy="70" r="4.5" fill="#38bdf8">
-        <animate attributeName="r" values="4;6;4" dur="3.2s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="980" cy="120" r="6" fill="#818cf8">
-        <animate attributeName="r" values="5;7.5;5" dur="4s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="1090" cy="85" r="4" fill="#38bdf8">
-        <animate attributeName="opacity" values="0.6;1;0.6" dur="2.8s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="1125" cy="180" r="5" fill="#818cf8">
-        <animate attributeName="r" values="4.5;6.5;4.5" dur="3.6s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="1030" cy="210" r="5.5" fill="#38bdf8">
-        <animate attributeName="opacity" values="0.5;1;0.5" dur="3.4s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="865" cy="175" r="4" fill="#a5b4fc" />
-      <circle cx="935" cy="260" r="4.5" fill="#38bdf8" />
-    </g>
-
-    <!-- Shield + pulse emblem -->
-    <g transform="translate(72, 68)">
-      <path d="M28 0 L54 10 L54 32 C54 49 42 61 28 67 C14 61 2 49 2 32 L2 10 Z"
-            fill="#0f2547" stroke="#38bdf8" stroke-width="2" />
-      <polyline points="14,34 23,34 27,23 32,43 36,34 43,34"
-                fill="none" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-        <animate attributeName="opacity" values="0.65;1;0.65" dur="2.2s" repeatCount="indefinite" />
-      </polyline>
-    </g>
-
-    <!-- Status pill -->
-    <g transform="translate(144, 80)">
-      <rect width="232" height="28" rx="14" fill="#0f2547" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1" />
-      <circle cx="16" cy="14" r="4" fill="#22c55e">
-        <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite" />
-      </circle>
-      <text x="28" y="18.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#bae6fd" letter-spacing="0.9">
-        AI COMPLIANCE INTELLIGENCE
-      </text>
-    </g>
-
-    <!-- Main Title -->
-    <text x="72" y="186" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="60" font-weight="800" fill="url(#titleGrad)" letter-spacing="-1">
+    <!-- Clean wordmark -->
+    <text x="64" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="52" font-weight="700" fill="#f0f6fc" letter-spacing="-1.2">
       RegulaMind AI
     </text>
 
-    <!-- Animated glowing underline -->
-    <rect x="72" y="202" width="440" height="3" rx="1.5" fill="url(#accentLine)">
-      <animate attributeName="opacity" values="0.45;1;0.45" dur="3.5s" repeatCount="indefinite" />
-    </rect>
-
-    <!-- Subtitle -->
-    <text x="72" y="236" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="19" fill="#cbd5e1" font-weight="400">
-      Source-grounded RAG chat, regulatory version diffs &amp; human-in-the-loop gap analysis
+    <!-- Concise description -->
+    <text x="64" y="189" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="17" fill="#8b949e" font-weight="400">
+      Source-cited RAG search, version diffs, and compliance gap review for financial teams.
     </text>
 
-    <!-- Tech chips -->
-    <g transform="translate(72, 260)" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600">
-      <rect x="0" y="0" width="90" height="28" rx="6" fill="#111d3a" stroke="#38bdf8" stroke-opacity="0.4" />
-      <text x="45" y="18" fill="#7dd3fc" text-anchor="middle">FastAPI</text>
+    <!-- Minimal technical spec bar -->
+    <line x1="64" y1="212" x2="1136" y2="212" stroke="#21262d" stroke-width="1" />
+    <text x="64" y="236" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#6e7681" letter-spacing="0.6">
+      FASTAPI  ·  REACT 19  ·  POSTGRESQL 16  ·  QDRANT  ·  GEMINI 3.5 FLASH-LITE
+    </text>
 
-      <rect x="102" y="0" width="94" height="28" rx="6" fill="#111d3a" stroke="#818cf8" stroke-opacity="0.4" />
-      <text x="149" y="18" fill="#a5b4fc" text-anchor="middle">React 19</text>
+    <!-- Right-side subtle architectural document schematic -->
+    <g transform="translate(888, 52)" opacity="0.9">
+      <rect x="0" y="0" width="248" height="140" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
+      <circle cx="16" cy="16" r="3" fill="#484f58" />
+      <circle cx="28" cy="16" r="3" fill="#484f58" />
+      <circle cx="40" cy="16" r="3" fill="#484f58" />
+      <text x="232" y="19" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#6e7681">
+        diff / v2024 → v2026
+      </text>
+      <line x1="0" y1="30" x2="248" y2="30" stroke="#21262d" stroke-width="1" />
 
-      <rect x="208" y="0" width="114" height="28" rx="6" fill="#111d3a" stroke="#38bdf8" stroke-opacity="0.4" />
-      <text x="265" y="18" fill="#7dd3fc" text-anchor="middle">PostgreSQL 16</text>
+      <!-- Code/clause diff lines -->
+      <rect x="14" y="42" width="160" height="7" rx="2" fill="#30363d" />
+      <rect x="14" y="57" width="220" height="16" rx="3" fill="#3d1e20" />
+      <text x="20" y="68" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#f85149">
+        - BO threshold: 25% | refresh: 2y
+      </text>
+      <rect x="14" y="78" width="220" height="16" rx="3" fill="#12261e" />
+      <text x="20" y="89" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#3fb950">
+        + BO threshold: 10% | refresh: 1y
+      </text>
+      <rect x="14" y="102" width="132" height="7" rx="2" fill="#30363d" />
+      <rect x="14" y="116" width="184" height="7" rx="2" fill="#21262d" />
 
-      <rect x="334" y="0" width="84" height="28" rx="6" fill="#111d3a" stroke="#818cf8" stroke-opacity="0.4" />
-      <text x="376" y="18" fill="#a5b4fc" text-anchor="middle">Qdrant</text>
-
-      <rect x="430" y="0" width="150" height="28" rx="6" fill="#111d3a" stroke="#38bdf8" stroke-opacity="0.4" />
-      <text x="505" y="18" fill="#7dd3fc" text-anchor="middle">Gemini 3.5 Flash-Lite</text>
+      <!-- Subtle calm status indicator -->
+      <rect x="180" y="114" width="54" height="14" rx="3" fill="#1f2937" stroke="#2f81f7" stroke-opacity="0.5" stroke-width="0.8" />
+      <circle cx="188" cy="121" r="2.2" fill="#2f81f7">
+        <animate attributeName="opacity" values="1;0.35;1" dur="2.6s" repeatCount="indefinite" />
+      </circle>
+      <text x="194" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" fill="#8b949e">
+        CITED
+      </text>
     </g>
 
-    <!-- Border stroke -->
-    <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="17.5" fill="none" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="1.5" />
+    <!-- Outer hairline border -->
+    <rect x="0.5" y="0.5" width="1199" height="259" rx="9.5" fill="none" stroke="#30363d" stroke-width="1" />
   </g>
 </svg>
