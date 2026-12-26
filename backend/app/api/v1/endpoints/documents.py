@@ -21,7 +21,8 @@ MAX_UPLOAD_BYTES = 20 * 1024 * 1024  # 20 MB
 
 
 def _sanitize_filename(raw_name: str | None) -> str:
-    base = Path(raw_name or "").name
+    normalized = (raw_name or "").replace("\\", "/")
+    base = Path(normalized).name
     cleaned = re.sub(r"[^A-Za-z0-9._-]", "_", base).strip("._")
     if not cleaned:
         raise HTTPException(status_code=400, detail="Invalid filename.")

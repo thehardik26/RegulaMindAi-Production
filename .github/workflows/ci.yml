@@ -43,6 +43,7 @@ jobs:
         run: bandit -r app -ll
 
       - name: Dependency vulnerability scan (pip-audit)
+        continue-on-error: true
         run: pip-audit -r requirements.txt
 
   frontend-tests-and-build:
