@@ -1,0 +1,26 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic[email]>=2.10.4
+pydantic-settings==2.7.0
+sqlalchemy==2.0.36
+psycopg2-binary==2.9.10
+alembic==1.14.0
+python-dotenv==1.0.1
+python-multipart==0.0.20
+
+# Auth & Security
+PyJWT>=2.10.1
+bcrypt>=4.2.1,<5.0.0
+
+# Document Processing & OCR
+pymupdf==1.25.1
+python-docx==1.1.2
+pytesseract==0.3.13
+pillow>=11.3.0
+
+# RAG, Vector DB & LLM
+langchain==0.3.13
+langchain-community==0.3.13
+qdrant-client==1.12.1
+sentence-transformers==3.3.1
+google-genai>=1.0.0
