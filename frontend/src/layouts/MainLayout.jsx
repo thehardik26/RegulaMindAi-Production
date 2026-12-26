@@ -83,9 +83,17 @@ export default function MainLayout() {
         sx={{ zIndex: (theme) => theme.zIndex.drawer + 1 }}
       >
         <Toolbar sx={{ justifyContent: 'space-between' }}>
-          <Typography variant="h6" fontWeight={700} color="primary">
-            RegulaMind AI
-          </Typography>
+          <Stack direction="row" spacing={1.25} alignItems="center">
+            <Box
+              component="img"
+              src="/favicon.svg"
+              alt="RegulaMind AI logo"
+              sx={{ width: 32, height: 32, borderRadius: 1.5 }}
+            />
+            <Typography variant="h6" fontWeight={700} color="primary">
+              RegulaMind AI
+            </Typography>
+          </Stack>
 
           <Stack direction="row" spacing={1.5} alignItems="center">
             <IconButton onClick={() => dispatch(toggleThemeMode())} color="inherit">
