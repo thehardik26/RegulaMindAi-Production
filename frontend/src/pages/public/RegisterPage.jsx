@@ -16,6 +16,20 @@ import { registerUser } from '../../api/authApi';
 import { setCredentials } from '../../store/slices/authSlice';
 import { ROUTES } from '../../routes/routePaths';
 
+function extractErrorMessage(err, fallback) {
+  const detail = err.response?.data?.detail;
+  if (typeof detail === 'string') return detail;
+  if (Array.isArray(detail) && detail.length > 0) {
+    return detail
+      .map((item) => {
+        const field = Array.isArray(item.loc) ? item.loc[item.loc.length - 1] : '';
+        return field ? `${field}: ${item.msg}` : item.msg;
+      })
+      .join(' · ');
+  }
+  return fallback;
+}
+
 export default function RegisterPage() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -30,6 +44,10 @@ export default function RegisterPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    if (password.length < 8) {
+      setError('Password must be at least 8 characters long.');
+      return;
+    }
     setLoading(true);
     try {
       const data = await registerUser({
@@ -41,7 +59,7 @@ export default function RegisterPage() {
       dispatch(setCredentials(data));
       navigate(ROUTES.DASHBOARD);
     } catch (err) {
-      setError(err.response?.data?.detail || 'Registration failed.');
+      setError(extractErrorMessage(err, 'Registration failed.'));
     } finally {
       setLoading(false);
     }
@@ -95,6 +113,8 @@ export default function RegisterPage() {
             size="small"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            helperText="At least 8 characters (max 72 bytes)"
+            slotProps={{ htmlInput: { minLength: 8, maxLength: 72 } }}
             required
             sx={{ mb: 2 }}
           />
@@ -105,6 +125,7 @@ export default function RegisterPage() {
             size="small"
             value={role}
             onChange={(e) => setRole(e.target.value)}
+            helperText="New accounts start as Viewer until promoted by an admin"
             sx={{ mb: 3 }}
           >
             <MenuItem value="analyst">Compliance Analyst</MenuItem>

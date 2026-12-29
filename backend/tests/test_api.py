@@ -112,10 +112,10 @@ def test_dashboard_and_documents_authenticated(client, viewer_headers):
     assert summary.json()["metrics"]["total_documents"] == 0
 
 
-def test_upload_rejects_spoofed_and_invalid_files(client, viewer_headers):
+def test_upload_rejects_spoofed_and_invalid_files(client, analyst_headers):
     bad_ext = client.post(
         "/api/v1/documents/upload",
-        headers=viewer_headers,
+        headers=analyst_headers,
         data={"title": "Malicious"},
         files={"file": ("script.exe", BytesIO(b"MZhello"), "application/octet-stream")},
     )
@@ -123,12 +123,81 @@ def test_upload_rejects_spoofed_and_invalid_files(client, viewer_headers):
 
     spoofed_pdf = client.post(
         "/api/v1/documents/upload",
-        headers=viewer_headers,
+        headers=analyst_headers,
         data={"title": "Fake PDF"},
         files={"file": ("../../evil.pdf", BytesIO(b"not a real pdf"), "application/pdf")},
     )
     assert spoofed_pdf.status_code == 400
     assert "signature" in spoofed_pdf.json()["detail"].lower() or "match" in spoofed_pdf.json()["detail"].lower()
+
+
+def test_viewer_is_read_only(client, viewer_headers, analyst_headers):
+    # Read endpoints remain accessible to viewer
+    assert client.get("/api/v1/documents/", headers=viewer_headers).status_code == 200
+    assert client.get("/api/v1/dashboard/summary", headers=viewer_headers).status_code == 200
+    assert client.get("/api/v1/actions/", headers=viewer_headers).status_code == 200
+
+    # All write / analysis / audit endpoints return 403 for viewer
+    assert (
+        client.post(
+            "/api/v1/documents/upload",
+            headers=viewer_headers,
+            data={"title": "Blocked"},
+            files={"file": ("doc.pdf", BytesIO(b"%PDF-1.4 test"), "application/pdf")},
+        ).status_code
+        == 403
+    )
+    assert (
+        client.post(
+            "/api/v1/comparisons/compare",
+            headers=viewer_headers,
+            json={"previous_version_id": 1, "updated_version_id": 2},
+        ).status_code
+        == 403
+    )
+    assert (
+        client.post(
+            "/api/v1/gap-analysis/assess",
+            headers=viewer_headers,
+            json={"title": "Blocked", "regulatory_version_id": 1, "internal_policy_version_id": 2},
+        ).status_code
+        == 403
+    )
+    assert (
+        client.patch(
+            "/api/v1/gap-analysis/gaps/1/status",
+            headers=viewer_headers,
+            json={"analyst_status": "confirmed"},
+        ).status_code
+        == 403
+    )
+    assert (
+        client.post(
+            "/api/v1/actions/",
+            headers=viewer_headers,
+            json={"gap_id": 1, "title": "Blocked action"},
+        ).status_code
+        == 403
+    )
+    assert (
+        client.patch(
+            "/api/v1/actions/1/status",
+            headers=viewer_headers,
+            json={"status": "resolved"},
+        ).status_code
+        == 403
+    )
+    assert client.get("/api/v1/audit-logs/", headers=viewer_headers).status_code == 403
+
+    # Analyst passes RBAC check (404 because gap #1 does not exist, not 403)
+    assert (
+        client.post(
+            "/api/v1/actions/",
+            headers=analyst_headers,
+            json={"gap_id": 1, "title": "Allowed action"},
+        ).status_code
+        == 404
+    )
 
 
 def test_chat_validates_bounds(client, viewer_headers):

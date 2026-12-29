@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useSelector } from 'react-redux';
 import {
   Box,
   Typography,
@@ -27,6 +28,9 @@ const STATUS_COLORS = {
 };
 
 export default function DocumentLibraryPage() {
+  const canEdit = useSelector((state) =>
+    state.auth.user?.roles?.some((r) => r === 'analyst' || r === 'admin')
+  );
   const [documents, setDocuments] = useState([]);
   const [loading, setLoading] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -102,6 +106,13 @@ export default function DocumentLibraryPage() {
         Document Library
       </Typography>
 
+      {!canEdit && (
+        <Alert severity="info" sx={{ mb: 3 }}>
+          You are signed in as a Viewer (read-only). Uploading and indexing documents requires an Analyst or Admin role.
+        </Alert>
+      )}
+
+      {canEdit && (
       <Paper sx={{ p: 3, mb: 3 }}>
         <Typography variant="h6" fontWeight={600} gutterBottom>
           Upload & Index Regulatory Document
@@ -190,6 +201,7 @@ export default function DocumentLibraryPage() {
           </Grid>
         </Box>
       </Paper>
+      )}
 
       <Paper sx={{ p: 2 }}>
         <Typography variant="h6" fontWeight={600} sx={{ mb: 2, px: 1 }}>

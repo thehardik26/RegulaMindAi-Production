@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useSelector } from 'react-redux';
 import {
   Box,
   Typography,
@@ -23,6 +24,9 @@ const STATUS_COLORS = {
 };
 
 export default function ActionTrackerPage() {
+  const canEdit = useSelector((state) =>
+    state.auth.user?.roles?.some((r) => r === 'analyst' || r === 'admin')
+  );
   const [actions, setActions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -60,6 +64,12 @@ export default function ActionTrackerPage() {
       <Typography variant="h4" fontWeight={700} gutterBottom>
         Compliance Action Tracker
       </Typography>
+
+      {!canEdit && (
+        <Alert severity="info" sx={{ mb: 2 }}>
+          You are signed in as a Viewer (read-only). Updating action status requires an Analyst or Admin role.
+        </Alert>
+      )}
 
       {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
 
@@ -112,6 +122,7 @@ export default function ActionTrackerPage() {
                       <Select
                         size="small"
                         value={a.status}
+                        disabled={!canEdit}
                         onChange={(e) => handleStatusChange(a.id, e.target.value)}
                       >
                         <MenuItem value="open">Open</MenuItem>

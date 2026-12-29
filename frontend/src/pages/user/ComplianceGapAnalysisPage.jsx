@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useSelector } from 'react-redux';
 import {
   Box,
   Typography,
@@ -24,6 +25,9 @@ const STATUS_COLORS = {
 };
 
 export default function ComplianceGapAnalysisPage() {
+  const canEdit = useSelector((state) =>
+    state.auth.user?.roles?.some((r) => r === 'analyst' || r === 'admin')
+  );
   const [versions, setVersions] = useState([]);
   const [title, setTitle] = useState('');
   const [regId, setRegId] = useState('');
@@ -88,6 +92,11 @@ export default function ComplianceGapAnalysisPage() {
       </Typography>
 
       <Paper sx={{ p: 3, mb: 3 }}>
+        {!canEdit && (
+          <Alert severity="info" sx={{ mb: 2 }}>
+            Viewer access is read-only. Running gap analyses and updating findings requires an Analyst or Admin role.
+          </Alert>
+        )}
         {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
         <Grid container spacing={2} alignItems="center">
           <Grid size={{ xs: 12, md: 3 }}>
@@ -132,7 +141,7 @@ export default function ComplianceGapAnalysisPage() {
               fullWidth
               variant="contained"
               onClick={handleRun}
-              disabled={loading}
+              disabled={loading || !canEdit}
               startIcon={loading ? <CircularProgress color="inherit" size={18} /> : <FactCheckIcon />}
             >
               {loading ? 'Analyzing...' : 'Analyze'}
@@ -166,6 +175,7 @@ export default function ComplianceGapAnalysisPage() {
                     size="small"
                     variant="outlined"
                     color="error"
+                    disabled={!canEdit}
                     onClick={() => handleStatusChange(g.id, 'confirmed')}
                   >
                     Confirm Gap
@@ -174,6 +184,7 @@ export default function ComplianceGapAnalysisPage() {
                     size="small"
                     variant="outlined"
                     color="info"
+                    disabled={!canEdit}
                     onClick={() => handleStatusChange(g.id, 'amended')}
                   >
                     Amend
@@ -181,6 +192,7 @@ export default function ComplianceGapAnalysisPage() {
                   <Button
                     size="small"
                     variant="outlined"
+                    disabled={!canEdit}
                     onClick={() => handleStatusChange(g.id, 'rejected')}
                   >
                     Reject

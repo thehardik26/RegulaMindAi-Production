@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
-from app.api.v1.endpoints.auth import get_current_user
+from app.api.v1.endpoints.auth import require_roles
 from app.db.session import get_db
 from app.models.compliance import RegulatoryChange
 from app.models.document import DocumentChunk, DocumentVersion
@@ -31,7 +31,7 @@ def _get_version_full_text(db: Session, version_id: int) -> str:
 def compare_document_versions(
     payload: CompareRequest,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
+    current_user: User = Depends(require_roles("analyst", "admin")),
 ):
     prev_ver = db.query(DocumentVersion).filter(DocumentVersion.id == payload.previous_version_id).first()
     upd_ver = db.query(DocumentVersion).filter(DocumentVersion.id == payload.updated_version_id).first()

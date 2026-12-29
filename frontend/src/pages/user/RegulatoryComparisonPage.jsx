@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useSelector } from 'react-redux';
 import {
   Box,
   Typography,
@@ -23,6 +24,9 @@ const CHANGE_COLORS = {
 };
 
 export default function RegulatoryComparisonPage() {
+  const canEdit = useSelector((state) =>
+    state.auth.user?.roles?.some((r) => r === 'analyst' || r === 'admin')
+  );
   const [versions, setVersions] = useState([]);
   const [prevId, setPrevId] = useState('');
   const [updId, setUpdId] = useState('');
@@ -68,6 +72,11 @@ export default function RegulatoryComparisonPage() {
       </Typography>
 
       <Paper sx={{ p: 3, mb: 3 }}>
+        {!canEdit && (
+          <Alert severity="info" sx={{ mb: 2 }}>
+            Viewer access is read-only. Running regulatory comparisons requires an Analyst or Admin role.
+          </Alert>
+        )}
         {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
         <Grid container spacing={2} alignItems="center">
           <Grid size={{ xs: 12, md: 4.5 }}>
@@ -103,7 +112,7 @@ export default function RegulatoryComparisonPage() {
               fullWidth
               variant="contained"
               onClick={handleCompare}
-              disabled={loading}
+              disabled={loading || !canEdit}
               startIcon={loading ? <CircularProgress size={18} color="inherit" /> : <CompareArrowsIcon />}
             >
               {loading ? 'Comparing...' : 'Compare'}

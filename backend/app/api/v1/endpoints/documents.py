@@ -5,7 +5,7 @@ from pathlib import Path
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from sqlalchemy.orm import Session
 
-from app.api.v1.endpoints.auth import get_current_user
+from app.api.v1.endpoints.auth import get_current_user, require_roles
 from app.core.config import settings
 from app.db.session import get_db
 from app.models.document import Document, DocumentChunk, DocumentVersion, EmbeddingRecord
@@ -45,7 +45,7 @@ def upload_and_index_document(
     document_type: str = Form("Policy"),
     version_number: str = Form("v1.0"),
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
+    current_user: User = Depends(require_roles("analyst", "admin")),
 ):
     safe_name = _sanitize_filename(file.filename)
     ext = Path(safe_name).suffix.lower()

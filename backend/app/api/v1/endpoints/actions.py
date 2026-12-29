@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
-from app.api.v1.endpoints.auth import get_current_user
+from app.api.v1.endpoints.auth import get_current_user, require_roles
 from app.db.session import get_db
 from app.models.audit import AuditLog
 from app.models.compliance import ComplianceAction, ComplianceGap
@@ -50,7 +50,7 @@ def list_actions(
 def create_action(
     payload: ActionCreateRequest,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
+    current_user: User = Depends(require_roles("analyst", "admin")),
 ):
     gap = db.query(ComplianceGap).filter(ComplianceGap.id == payload.gap_id).first()
     if not gap:
@@ -86,7 +86,7 @@ def update_action_status(
     action_id: int,
     payload: ActionStatusUpdate,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
+    current_user: User = Depends(require_roles("analyst", "admin")),
 ):
     if payload.status not in {"open", "in_progress", "resolved"}:
         raise HTTPException(status_code=400, detail="Invalid status.")
