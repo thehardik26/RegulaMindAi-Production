@@ -24,7 +24,10 @@ def get_model():
 def get_qdrant() -> QdrantClient:
     global _qdrant
     if _qdrant is None:
-        _qdrant = QdrantClient(url=settings.QDRANT_URL)
+        _qdrant = QdrantClient(
+            url=settings.QDRANT_URL,
+            api_key=settings.QDRANT_API_KEY or None,
+        )
         collections = [c.name for c in _qdrant.get_collections().collections]
         if settings.QDRANT_COLLECTION not in collections:
             _qdrant.create_collection(
